@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شطرنج الدوك - Dr Mohamed Hamada</title>
+<meta name="description" content="شطرنج الدوك: لعبة شطرنج ثلاثية الأبعاد للأندرويد. ثمانية عوالم، 45 قطعة، حفظ سحابي، وأصدقاء.">
+<style>
+  :root{
+    --bg:#0b0f14; --panel:#131a23; --line:#243040; --ink:#e8eef6;
+    --dim:#94a3b8; --gold:#e3b341; --green:#22c55e;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 500px at 80% -10%, #1b2a3d 0%, transparent 60%),
+      radial-gradient(700px 400px at 10% 110%, #241d10 0%, transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, -apple-system, sans-serif;
+    line-height:1.7;
+    min-height:100vh;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:28px 20px 64px}
+  header{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .crest{
+    width:64px;height:64px;border-radius:16px;flex:0 0 auto;
+    background:linear-gradient(160deg,#3b2f14,#0f1620);
+    border:1px solid #4a3c1c;
+    display:grid;place-items:center;
+    font-size:34px;color:var(--gold);
+    box-shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+  h1{font-size:30px;margin:0;letter-spacing:.2px}
+  .sub{color:var(--dim);font-size:15px;margin:2px 0 0}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid var(--line);border-radius:999px;
+    padding:6px 14px;font-size:13px;color:var(--dim);background:rgba(255,255,255,.02);
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+  .hero{
+    margin-top:26px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));
+    border:1px solid var(--line);border-radius:20px;padding:26px;
+  }
+  .hero p{margin:0 0 18px;color:#cbd5e1;font-size:17px}
+  .cta{
+    display:inline-flex;align-items:center;gap:12px;
+    background:linear-gradient(180deg,#f0c95a,#d9a92e);
+    color:#1a1206;text-decoration:none;font-weight:700;font-size:18px;
+    padding:15px 26px;border-radius:14px;border:1px solid #b8891f;
+    box-shadow:0 12px 28px rgba(227,179,65,.22);
+  }
+  .cta:active{transform:translateY(1px)}
+  .meta{margin-top:14px;color:var(--dim);font-size:13px;word-break:break-all}
+  .meta code{background:#0a0e13;border:1px solid var(--line);border-radius:6px;padding:2px 6px;color:#c8d4e4}
+  h2{font-size:20px;margin:34px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .card h3{margin:0 0 6px;font-size:16px;color:var(--gold)}
+  .card p{margin:0;color:#b6c2d1;font-size:14px}
+  ol{padding-inline-start:20px;color:#b6c2d1}
+  ol li{margin-bottom:8px}
+  footer{margin-top:40px;color:#64748b;font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+  .note{background:rgba(227,179,65,.07);border:1px solid #4a3c1c;border-radius:12px;padding:14px;color:#d9c48c;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="crest">&#9822;</div>
+    <div>
+      <h1>شطرنج الدوك</h1>
+      <p class="sub">Grandmaster Chronicles &mdash; Dr Mohamed Hamada</p>
+    </div>
+    <span class="badge" style="margin-inline-start:auto"><span class="dot"></span> الإصدار 6.7</span>
+  </header>
+
+  <section class="hero">
+    <p>
+      لعبة شطرنج ثلاثية الأبعاد للأندرويد: ثمانية عوالم بمناظر وإضاءة مختلفة، 45 طقم قطع قابل للفتح،
+      حفظ تلقائي على السحابة، تسجيل دخول بجوجل، وأصدقاء تشاهد حالتهم وتدعوهم لمباراة.
+    </p>
+    <a class="cta" href="https://github.com/eldoctara-lab/sharng-el-dok/releases/download/v6.7/Chess-v67-6.7.apk" rel="noopener">&#11015; تحميل APK</a>
+    <div class="meta">
+      الحجم: 76,614,264 بايت (~73 ميجابايت) &middot; الإصدار 6.7 (versionCode 15) &middot; أندرويد 5.0 فأحدث<br>
+      SHA-1: <code>e77f2b9fe195c9ec991ad28e18faed0efdb4baf6</code>
+    </div>
+  </section>
+
+  <h2>ما داخل اللعبة</h2>
+  <div class="grid">
+    <div class="card"><h3>ثمانية عوالم</h3><p>ملكي، صحراوي، فضائي، خشب، بركان، قلعة، جليد، وغابة &mdash; كل عالم بمنظره وإضاءته الخاصة.</p></div>
+    <div class="card"><h3>45 قطعة</h3><p>أطقم قطع كاملة تُفتح بالنقاط أو باللعب، مع معاينة ثلاثية الأبعاد قبل الشراء.</p></div>
+    <div class="card"><h3>محرك شطرنج كامل</h3><p>قواعد الشطرنج كاملة: التبييت، الأخذ بالتجاوز، الترقية، وكشف الملك.</p></div>
+    <div class="card"><h3>حفظ سحابي</h3><p>نقاطك وقطعك ومبارياتك محفوظة على حسابك، وتُستعاد على أي جهاز.</p></div>
+    <div class="card"><h3>أصدقاء ودعوات</h3><p>قائمة أصدقاء مع حالة الاتصال، ودعوة مباشرة للمباراة عند وجودهم.</p></div>
+    <div class="card"><h3>العب مع د. محمد</h3><p>تحدٍ خاص يفتح بعد جمع 1500 نقطة.</p></div>
+  </div>
+
+  <h2>طريقة التثبيت</h2>
+  <ol>
+    <li>اضغط زر التحميل وانتظر انتهاء التنزيل (الحجم كبير نسبيًا).</li>
+    <li>افتح الملف من الإشعارات أو من مجلد التنزيلات.</li>
+    <li>إذا ظهر تحذير &laquo;التثبيت من مصادر غير معروفة&raquo;، اختر السماح للتطبيق الذي تفتح منه الملف (مدير الملفات أو المتصفح) ثم أكمل.</li>
+    <li>افتح اللعبة، وسجّل الدخول بجوجل لحفظ تقدمك على السحابة.</li>
+  </ol>
+
+  <p class="note">
+    ملاحظة: هذه نسخة توزيع مباشر (APK) وليست من متجر جوجل بلاي، لذلك قد يظهر تحذير المتصفح المعتاد.
+    اللعبة مجانية بالكامل ولا تحتوي على مشتريات.
+  </p>
+
+  <footer>
+    شطرنج الدوك &mdash; Grandmaster Chronicles &middot; تطوير وإعداد: Dr Mohamed Hamada &middot; جميع الأصول الفنية مرخّصة للاستخدام الحر (CC0).
+  </footer>
+</div>
+</body>
+</html>
