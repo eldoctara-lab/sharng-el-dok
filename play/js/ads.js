@@ -18,9 +18,14 @@
   }
   function bumpCount() { try { localStorage.setItem('gm_ads_cnt', String(todayCount() + 1)); } catch (e) {} }
 
+  /* Test builds (versionName ends with -test) show Start.io TEST ads to everyone,
+   * so the owner can verify the flow without real impressions. */
+  var testMode = false;
+  try { testMode = !!(A().adsTestMode && A().adsTestMode()); } catch (e) {}
+
   /** Called by cloud.js whenever the sign-in state is known. */
   window.__adsWho = function (uid) {
-    allowed = !!uid && uid !== OWNER_UID;
+    allowed = testMode || (!!uid && uid !== OWNER_UID);
     try { A().adsAllowed && A().adsAllowed(allowed); } catch (e) {}
     paintAdBox();
   };
@@ -82,6 +87,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    if (testMode) { try { window.__adsWho(null); } catch (e) {} }
     setTimeout(function () {
       var grid = document.getElementById('homeGrid');
       if (grid && !document.getElementById('adBox')) {
