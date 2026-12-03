@@ -1,11 +1,14 @@
-/* ads.js — AdMob glue (Google TEST units only on the native side).
- * Rules: never on the owner account; banner only on the home screen;
- * interstitial only after a finished game (every 3rd); rewarded only by choice.
+/* ads.js — Start.io on Android, Monetag in-page push on web.
+ * Rules: never on the owner account (app AND web); no ads mid-game;
+ * one interstitial after every finished match; no popups / page redirects;
+ * rewarded only by choice.
  */
 (function () {
   var OWNER_UID = 'Vvve0q82ugeFm2d1VpspvsB5O2K3';
   var DAILY_LIMIT = 6, REWARD_PTS = 10;
-  var allowed = false, lastScreen = '', gamesDone = 0, inGame = false;
+  var allowed = false, isOwner = false, lastScreen = '', inGame = false;
+  var lastInterstitialAt = 0, matchAdTimer = null;
+  var webTagLoaded = false;
 
   function A() { return window.Android || {}; }
   function dayKey() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
@@ -23,11 +26,39 @@
   var testMode = false;
   try { testMode = !!(A().adsTestMode && A().adsTestMode()); } catch (e) {}
 
+  /* Web build: Monetag in-page push, loaded only after we know the visitor is
+   * NOT the owner. In-page push stays inside the page (no tabs, no redirects). */
+  function loadWebTag() {
+    if (window.Android || webTagLoaded || isOwner) return;
+    webTagLoaded = true;
+    try {
+      var s = document.createElement('script');
+      s.setAttribute('data-zone', '12391832');
+      s.src = 'https://nap5k.com/tag.min.js';
+      (document.body || document.documentElement).appendChild(s);
+    } catch (e) {}
+  }
+
   /** Called by cloud.js whenever the sign-in state is known. */
   window.__adsWho = function (uid) {
-    allowed = testMode || (!!uid && uid !== OWNER_UID);
+    isOwner = (!!uid && uid === OWNER_UID);
+    allowed = testMode || (!!uid && !isOwner);
     try { A().adsAllowed && A().adsAllowed(allowed); } catch (e) {}
+    if (!isOwner) loadWebTag();
     paintAdBox();
+  };
+
+  /** Called by app.js exactly once per finished match (all modes). */
+  window.__gmMatchEnded = function () {
+    if (!allowed) return;
+    if (matchAdTimer) { clearTimeout(matchAdTimer); matchAdTimer = null; }
+    matchAdTimer = setTimeout(function () {
+      matchAdTimer = null;
+      var now = Date.now();
+      if (now - lastInterstitialAt < 20000) return; // safety: never stack ads
+      lastInterstitialAt = now;
+      try { A().adsInterstitial && A().adsInterstitial(); } catch (e) {}
+    }, 3000); // let the result screen appear first
   };
 
   function activeScreen() {
@@ -36,7 +67,7 @@
   }
 
   function paintAdBox() {
-    if (!window.Android) return; // no ads on the web build yet
+    if (!window.Android) return; // rewarded points are an app feature
     var box = document.getElementById('adBox');
     if (!box) return;
     var left = DAILY_LIMIT - todayCount();
@@ -66,12 +97,7 @@
   function tick() {
     var cur = activeScreen();
     if (cur !== lastScreen) {
-      if (lastScreen === 'game' && inGame) {
-        gamesDone++;
-        if (allowed && gamesDone % 3 === 0) { try { A().adsInterstitial && A().adsInterstitial(); } catch (e) {} }
-        inGame = false;
-      }
-      if (cur === 'game') inGame = true;
+      if (cur === 'game') inGame = true; else inGame = false;
       lastScreen = cur;
       try { A().adsBanner && A().adsBanner(allowed && cur === 'home'); } catch (e) {}
       if (cur === 'home') paintAdBox();

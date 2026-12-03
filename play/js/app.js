@@ -636,6 +636,7 @@
   }
 
   function showResult(stat, isWin, isLoss) {
+    if (!G.__adFired) { G.__adFired = true; try { if (window.__gmMatchEnded) window.__gmMatchEnded(); } catch (e) {} }
     var title, sub;
     if (G.mode === 'puzzle') {
       title = stat.winner === G.human ? (M.isAR() ? 'تم الحل' : 'Solved') : (M.isAR() ? 'جرّب تاني' : 'Try again');
@@ -699,7 +700,7 @@
     G.inc = cfg.inc || 0;
     G.clocks = { w: G.base, b: G.base };
     G.moves = []; G.sans = []; G.history = []; G.lastMove = null; G.over = false; G.thinking = false;
-    G.result = null; G.keys = []; G.hintMove = null;
+    G.result = null; G.keys = []; G.hintMove = null; G.__adFired = false;
     G.variant = cfg.variant || 'standard';
     G.checks = { w: 0, b: 0 };
     try { C.setRules({ atomic: G.variant === 'atomic' }); } catch (e) {}
